@@ -1,3 +1,5 @@
 {
-  "NSPhotoLibraryUsageDescription": "TrackMyRead usa tu fototeca para que elijas una foto de perfil o adjuntes a una publicación la foto de un libro o de un pasaje."
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "TrackMyRead usa tu fototeca para que elijas una foto de perfil o adjuntes a una publicación la foto de un libro o de un pasaje."
+  }
 }

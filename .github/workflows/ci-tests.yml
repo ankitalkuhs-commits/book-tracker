@@ -228,7 +228,9 @@ jobs:
       # 154 + 3 in __tests__/languagePicker.test.mjs. The number is off a run.
       # 2026-12-10, Sprint 4N (device-reported Circles + Insights defects): re-measured at 160
       # on master - 157 + 3 in __tests__/circlesAndInsights.test.mjs. The number is off a run.
-      EXPECTED_MIN_TESTS: 160
+      # 2026-12-10, Sprint 4N (Android release lint on locales/): re-measured at 162 - 160 + 2
+      # in __tests__/androidLocales.test.mjs. The number is off a run.
+      EXPECTED_MIN_TESTS: 162
     steps:
       - uses: actions/checkout@v4
 

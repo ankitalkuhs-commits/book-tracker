@@ -882,11 +882,17 @@ test('the_mobile_diff_touches_only_the_named_files', () => {
   // book and drew a date only where the API had one, so a reader with no pages in 30 days got a
   // dateless list. Both now match the web, which already did both correctly.
   // InsightsScreen.js is already allowed above.
+  //
+  // The Android build of that fix then failed release lint: the five Sprint 4M locales/ files
+  // were flat, so Expo also wrote NSPhotoLibraryUsageDescription into Android strings.xml with
+  // no English default. Those files are already allowed (4M) and now nest the key under "ios";
+  // androidLocales.test.mjs runs Expo's own resolver to keep it there.
   const SPRINT_4N_FILES = [
     'src/screens/GroupsScreen.js',          // Discover refreshes on focus; invite-code join prunes it
     '__tests__/circlesAndInsights.test.mjs', // new
+    '__tests__/androidLocales.test.mjs',     // new - iOS Info.plist keys stay out of Android
   ];
-  assert.equal(SPRINT_4N_FILES.length, 2,
+  assert.equal(SPRINT_4N_FILES.length, 3,
     'the Sprint 4N file list changed size - say why in the comment above before moving this number');
   for (const p of SPRINT_4N_FILES) allowed.add(`${PREFIX}${p}`);
 

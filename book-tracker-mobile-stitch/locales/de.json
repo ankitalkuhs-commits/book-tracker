@@ -1,3 +1,5 @@
 {
-  "NSPhotoLibraryUsageDescription": "TrackMyRead verwendet deine Fotomediathek, damit du ein Profilbild auswählen oder einem Beitrag ein Foto eines Buchs oder einer Textstelle anhängen kannst."
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "TrackMyRead verwendet deine Fotomediathek, damit du ein Profilbild auswählen oder einem Beitrag ein Foto eines Buchs oder einer Textstelle anhängen kannst."
+  }
 }
