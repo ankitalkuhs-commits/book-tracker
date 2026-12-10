@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useContext } from 'react';
+import React, { useState, useEffect, useCallback, useContext, useRef } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity,
   ActivityIndicator, RefreshControl, Alert, Modal, KeyboardAvoidingView, Platform,
@@ -318,11 +318,21 @@ export default function GroupsScreen({ navigation }) {
     return () => clearTimeout(t);
   }, [discoverQ]);
 
+  // Discover is refreshed on focus too, not only on mount. Joining happens one screen away in
+  // GroupDetail, so coming back is a focus event - and when only Mine and Pending refreshed
+  // here, a circle you had just joined stayed in Discover from the stale pre-join snapshot,
+  // still counting its members as they were before you joined (reported from a device: the
+  // same circle in both lists, 2 members in one and 1 in the other). The query is read from a
+  // ref so this callback does not depend on it: with discoverQ as a dependency it would re-run
+  // on every keystroke and bypass the 350 ms search debounce below.
+  const discoverQRef = useRef(discoverQ);
+  discoverQRef.current = discoverQ;
   useFocusEffect(
     useCallback(() => {
       loadMine();
       loadPending();
-    }, [loadMine, loadPending])
+      loadDiscover(discoverQRef.current);
+    }, [loadMine, loadPending, loadDiscover])
   );
 
   if (loading) return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /></View>;
@@ -433,7 +443,11 @@ export default function GroupsScreen({ navigation }) {
       </ScrollView>
 
       <CreateGroupModal visible={showCreate} onClose={() => setShowCreate(false)} onCreated={g => setMyGroups(prev => [g, ...prev])} />
-      <JoinModal visible={showJoin} onClose={() => setShowJoin(false)} onJoined={g => setMyGroups(prev => [g, ...prev])} />
+      <JoinModal visible={showJoin} onClose={() => setShowJoin(false)} onJoined={g => {
+        setMyGroups(prev => [g, ...prev]);
+        // Joining by code happens on THIS screen, so no focus event follows it.
+        setDiscover(prev => prev.filter(x => x.id !== g.id));
+      }} />
     </View>
   );
 }

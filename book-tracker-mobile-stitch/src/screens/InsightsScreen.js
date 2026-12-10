@@ -186,6 +186,12 @@ export default function InsightsScreen({ navigation }) {
   const projected       = insights?.projected_finishes || [];
   const booksThisYear   = insights?.finished_this_year ?? null;
   const readingBooks    = books.filter(b => b.status === 'reading');
+  // Only books the API could actually project. The API returns no projections at all when the
+  // reader logged no pages in the last 30 days (its avg_pages_per_day is 0), and this section used
+  // to list every reading book anyway and render a date only where one existed - so a reader who
+  // had paused got a card titled 'Projected Finish Dates' with ~25 books and no dates on any of
+  // them. This is what the web's InsightsPage already does: it maps over projected_finishes.
+  const projectedBooks  = readingBooks.filter(ub => projected.some(p => p.userbook_id === ub.id));
   const currentlyReading = readingBooks.length;
 
   // Monthly chart — last 12 months pages
@@ -338,11 +344,11 @@ export default function InsightsScreen({ navigation }) {
         </View>
 
         {/* ── Projected finish dates ── */}
-        {readingBooks.length > 0 && (
+        {projectedBooks.length > 0 && (
           <View style={styles.card}>
             <Text style={styles.cardEyebrow}>{t('insights.projectedFinishDates')}</Text>
             <View style={{ gap: 12, marginTop: 10 }}>
-              {readingBooks.map(ub => {
+              {projectedBooks.map(ub => {
                 const book  = ub.book;
                 const cur   = ub.current_page || 0;
                 const total = book?.total_pages || 0;

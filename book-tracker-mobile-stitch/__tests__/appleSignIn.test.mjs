@@ -874,6 +874,22 @@ test('the_mobile_diff_touches_only_the_named_files', () => {
     'the Sprint 4M file list changed size - say why in the comment above before moving this number');
   for (const p of SPRINT_4M_FILES) allowed.add(`${PREFIX}${p}`);
 
+  // Sprint 4N - two defects reported from a real Android device on 2026-12-10. Its own block.
+  //
+  // Circles: the same circle sat in Your Groups (2 members) and Discover (1 member), because
+  // useFocusEffect refreshed Mine and Pending but not Discover, so after joining in GroupDetail
+  // Discover kept its pre-join snapshot. Insights: Projected Finish Dates listed every reading
+  // book and drew a date only where the API had one, so a reader with no pages in 30 days got a
+  // dateless list. Both now match the web, which already did both correctly.
+  // InsightsScreen.js is already allowed above.
+  const SPRINT_4N_FILES = [
+    'src/screens/GroupsScreen.js',          // Discover refreshes on focus; invite-code join prunes it
+    '__tests__/circlesAndInsights.test.mjs', // new
+  ];
+  assert.equal(SPRINT_4N_FILES.length, 2,
+    'the Sprint 4N file list changed size - say why in the comment above before moving this number');
+  for (const p of SPRINT_4N_FILES) allowed.add(`${PREFIX}${p}`);
+
   const unexpected = touched.filter((p) => !allowed.has(p));
   assert.deepEqual(unexpected, [], `P4 touched files it does not own: ${unexpected.join(', ')}`);
 });
